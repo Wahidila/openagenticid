@@ -1,0 +1,107 @@
+.final-cta {
+  padding: var(--spacing-20) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 50%, var(--color-accent-glow), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 30%, var(--color-complement-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.final-cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: var(--spacing-10) var(--spacing-6);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Border Glow (ReactBits) — gradient border, follows cursor */
+.final-cta-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    320px circle at var(--glow-x, 50%) var(--glow-y, 0%),
+    rgba(255, 86, 0, 1),
+    rgba(255, 139, 77, 0.5) 30%,
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.final-cta-inner:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cta-inner::after { transition: none; }
+}
+
+@media (min-width: 768px) {
+  .final-cta-inner {
+    padding: var(--spacing-12) var(--spacing-10);
+  }
+}
+
+.final-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-4);
+  letter-spacing: -0.02em;
+}
+
+.final-cta-title-accent {
+  background: linear-gradient(135deg, var(--color-accent), #FF8B4D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.final-cta-description {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-6);
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .final-cta-description { font-size: var(--text-lg); }
+}
+
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-5);
+}
+
+.final-cta-trust {
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  letter-spacing: 0.02em;
+}

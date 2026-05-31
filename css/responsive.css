@@ -1,0 +1,276 @@
+/* ============================================================
+   RESPONSIVE.CSS — Consolidated Mobile Overrides
+   ============================================================ */
+
+/* === Small Base (<640px) === */
+@media (max-width: 639px) {
+  :root {
+    --section-padding: var(--spacing-12);
+    --header-gap: var(--spacing-8);
+  }
+
+  .container {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* === Mobile hero === */
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: calc(72px + var(--spacing-6));
+    padding-bottom: var(--spacing-10);
+  }
+
+  .hero-inner {
+    gap: var(--spacing-8);
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-5);
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-trust {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .code-window-body {
+    font-size: 0.75rem;
+    padding: 0.875rem;
+  }
+
+  .code-window-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-title {
+    font-size: 1.875rem;
+  }
+}
+
+/* === Social Proof / Stats / Logos mobile === */
+@media (max-width: 767px) {
+  .social-proof { padding: var(--spacing-8) 0; }
+  .social-proof-inner { gap: var(--spacing-3); }
+  .stats-item { padding: var(--spacing-3) var(--spacing-2); }
+  .stats-value { font-size: 1.5rem; }
+  .logos-row {
+    gap: var(--spacing-4) var(--spacing-5);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+  }
+}
+
+/* === Features mobile === */
+@media (max-width: 639px) {
+  .bento-grid { gap: var(--spacing-3); }
+  .bento-card { padding: var(--spacing-5); }
+}
+  .step-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .step-icon svg { width: 24px; height: 24px; }
+  .step-visual {
+    padding: var(--spacing-3);
+    font-size: 0.6875rem;
+  }
+}
+
+/* === Models mobile: keep 2 cols === */
+@media (max-width: 639px) {
+  .models-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2);
+  }
+  .model-card {
+    padding: var(--spacing-2) var(--spacing-3);
+    gap: var(--spacing-2);
+  }
+  .model-card-logo {
+    width: 22px;
+    height: 22px;
+  }
+  .model-card-name { font-size: 11px; }
+  .model-card-provider { font-size: 10px; }
+  .model-card-badge { font-size: 9px; padding: 2px 5px; }
+}
+
+/* === Compatibility mobile === */
+@media (max-width: 767px) {
+  .compat-tools {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2);
+  }
+  .compat-tool { padding: var(--spacing-3); }
+}
+
+/* === Pricing mobile === */
+@media (max-width: 1023px) {
+  .pricing-grid { gap: var(--spacing-4); }
+  .pricing-card { padding: var(--spacing-5); }
+  .pricing-amount { font-size: 2.25rem; }
+  .pricing-stats {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+  .pricing-card-popular { transform: none; }
+  .pricing-card-popular:hover { transform: translateY(var(--hover-lift)); }
+}
+
+/* === Comparison mobile === */
+@media (max-width: 1023px) {
+  .comparison-table th,
+  .comparison-table td {
+    padding: var(--spacing-3);
+    font-size: 0.8125rem;
+  }
+}
+
+/* === Testimonials mobile === */
+@media (max-width: 767px) {
+  .testimonial-card { padding: var(--spacing-5); }
+}
+
+/* === FAQ mobile === */
+@media (max-width: 639px) {
+  .faq-question {
+    padding: var(--spacing-4);
+    font-size: 0.9375rem;
+  }
+  .faq-answer {
+    padding: 0 var(--spacing-4) var(--spacing-4);
+    font-size: 0.8125rem;
+  }
+}
+
+/* === Final CTA mobile === */
+@media (max-width: 639px) {
+  .final-cta { padding: var(--spacing-10) 0; }
+  .final-cta-inner {
+    padding: var(--spacing-6) var(--spacing-4);
+  }
+  .final-cta-title { font-size: 1.5rem; }
+  .final-cta-actions {
+    flex-direction: column;
+  }
+  .final-cta-actions .btn {
+    width: 100%;
+  }
+}
+
+/* === Footer mobile === */
+@media (max-width: 767px) {
+  .footer {
+    padding: var(--spacing-8) 0 var(--spacing-5);
+  }
+  .footer-grid {
+    gap: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+  }
+  .footer-brand { max-width: 100%; }
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+}
+
+/* === Touch optimization === */
+@media (hover: none) and (pointer: coarse) {
+  .bento-card:hover,
+  .model-card:hover,
+  .pricing-card:hover,
+  .testimonial-card:hover,
+  .compat-tool:hover,
+  .step:hover {
+    transform: none;
+  }
+  .btn:hover { transform: none; }
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-bg,
+  .final-cta-bg,
+  .bento-card::before {
+    opacity: 0 !important;
+  }
+}
+
+/* === Print === */
+@media print {
+  .navbar,
+  .navbar-toggle,
+  .mobile-menu,
+  .mobile-backdrop,
+  .hero-bg,
+  .final-cta-bg,
+  .code-copy-btn,
+  .hero-grid-pattern {
+    display: none !important;
+  }
+
+  .hero {
+    padding-top: 2rem;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  .section, .section-alt {
+    break-inside: avoid;
+    padding: 1rem 0;
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Login - OpenAgentic.id</title>
+<meta name="description" content="Login ke OpenAgentic.id — akses 37+ model AI premium via satu API.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Form side -->
+    <div class="auth-form-side">
+      <a href="index.html" class="auth-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Kembali ke beranda
+      </a>
+
+      <div class="auth-form-wrap">
+        <a href="index.html" class="auth-brand" aria-label="OpenAgentic.id">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#FF5600"/>
+            <path d="M8 16L14 10L20 16L14 22L8 16Z" fill="white"/>
+            <path d="M14 16L20 10L26 16L20 22L14 16Z" fill="white" opacity="0.7"/>
+          </svg>
+          OpenAgentic
+        </a>
+
+        <h1 class="auth-title">Selamat datang kembali</h1>
+        <p class="auth-subtitle">Login untuk lanjut ngoding dengan 37+ model AI premium.</p>
+
+        <a href="https://openagentic.id/auth/google" class="btn-google">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+            <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+            <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+            <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+          </svg>
+          Login dengan Google
+        </a>
+
+        <div class="auth-divider"><span>atau</span></div>
+
+        <form class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" type="email" id="login-email" name="email"
+              placeholder="nama@email.com" autocomplete="email" required
+              data-validate="email" data-error-required="Email wajib diisi">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="form-password">
+              <input class="form-input" type="password" id="login-password" name="password"
+                placeholder="Masukkan password" autocomplete="current-password" required
+                data-validate="password" data-error-required="Password wajib diisi">
+              <button type="button" class="password-toggle" aria-label="Tampilkan password">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-checkbox">
+              <input type="checkbox" name="remember"> Ingat saya
+            </label>
+            <a href="#" class="form-link">Lupa password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Login</span>
+          </button>
+          <p class="form-helper form-submit-note" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-footer">
+          Belum punya akun? <a href="register.html">Daftar gratis</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Visual side -->
+    <aside class="auth-visual-side" aria-hidden="true">
+      <div class="auth-visual-grid"></div>
+      <div class="auth-visual-content">
+        <div class="auth-visual-badge">
+          <span class="auth-visual-badge-tag">NEW</span>
+          1 Billion Token Gratis Claude Sonnet 4.5
+        </div>
+        <h2 class="auth-visual-title">
+          Akses <span class="accent">37+ Model AI</span> Premium dalam satu API
+        </h2>
+        <ul class="auth-visual-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Claude, GPT-5, Gemini, DeepSeek — satu endpoint
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Harga Rupiah, bayar via transfer / QRIS / e-wallet
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Drop-in OpenAI replacement, setup 2 menit
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+/* ============================================================
+   ANIMATIONS.CSS — CommandCode-inspired scroll animations
+   Pure CSS + vanilla JS, no GSAP/Framer Motion dependency
+   ============================================================ */
+
+/* ── Base scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Flicker effect (signature glitch) ── */
+.flicker {
+  opacity: 0;
+}
+
+.flicker.visible {
+  animation: flicker-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flicker-in {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.2; }
+  25%  { opacity: 0.85; }
+  35%  { opacity: 0.1; }
+  50%  { opacity: 0.9; }
+  65%  { opacity: 0.25; }
+  80%  { opacity: 0.95; }
+  100% { opacity: 1; }
+}
+
+/* ── Flicker with scale (for CTA buttons) ── */
+.flicker-scale {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.flicker-scale.visible {
+  animation: flicker-scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flicker-scale-in {
+  0%   { opacity: 0;   transform: scale(0.97); }
+  15%  { opacity: 0.2; transform: scale(0.98); }
+  25%  { opacity: 0.85; transform: scale(1.01); }
+  35%  { opacity: 0.1; transform: scale(0.97); }
+  50%  { opacity: 0.9; transform: scale(1.02); }
+  65%  { opacity: 0.25; transform: scale(0.99); }
+  80%  { opacity: 0.95; transform: scale(1.01); }
+  100% { opacity: 1;   transform: scale(1); }
+}
+
+/* ── Stagger children (grid items) ── */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.stagger-children.visible > * {
+  animation: stagger-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-children.visible > :nth-child(1)  { animation-delay: 0ms; }
+.stagger-children.visible > :nth-child(2)  { animation-delay: 60ms; }
+.stagger-children.visible > :nth-child(3)  { animation-delay: 120ms; }
+.stagger-children.visible > :nth-child(4)  { animation-delay: 180ms; }
+.stagger-children.visible > :nth-child(5)  { animation-delay: 240ms; }
+.stagger-children.visible > :nth-child(6)  { animation-delay: 300ms; }
+.stagger-children.visible > :nth-child(7)  { animation-delay: 360ms; }
+.stagger-children.visible > :nth-child(8)  { animation-delay: 420ms; }
+.stagger-children.visible > :nth-child(9)  { animation-delay: 480ms; }
+.stagger-children.visible > :nth-child(10) { animation-delay: 540ms; }
+.stagger-children.visible > :nth-child(11) { animation-delay: 600ms; }
+.stagger-children.visible > :nth-child(12) { animation-delay: 660ms; }
+
+@keyframes stagger-fade {
+  0%   { opacity: 0; transform: translateX(-12px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Stagger from bottom (alternative direction) ── */
+.stagger-up > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.stagger-up.visible > * {
+  animation: stagger-up-anim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-up.visible > :nth-child(1)  { animation-delay: 0ms; }
+.stagger-up.visible > :nth-child(2)  { animation-delay: 80ms; }
+.stagger-up.visible > :nth-child(3)  { animation-delay: 160ms; }
+.stagger-up.visible > :nth-child(4)  { animation-delay: 240ms; }
+.stagger-up.visible > :nth-child(5)  { animation-delay: 320ms; }
+.stagger-up.visible > :nth-child(6)  { animation-delay: 400ms; }
+.stagger-up.visible > :nth-child(7)  { animation-delay: 480ms; }
+.stagger-up.visible > :nth-child(8)  { animation-delay: 560ms; }
+
+@keyframes stagger-up-anim {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Terminal line reveal ── */
+.code-line-reveal {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.code-line-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Cursor blink ── */
+.cursor-blink::after {
+  content: '█';
+  display: inline-block;
+  color: var(--color-accent);
+  font-size: 0.85em;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ── Shimmer (side label glow) ── */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 86, 0, 0.06) 40%,
+    rgba(255, 86, 0, 0.12) 50%,
+    rgba(255, 86, 0, 0.06) 60%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-move 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer-move {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Noise texture overlay ── */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ── Stat counter with flicker ── */
+.stat-flicker {
+  opacity: 0;
+}
+
+.stat-flicker.visible {
+  animation: flicker-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Section heading with gradient underline reveal ── */
+.heading-reveal {
+  position: relative;
+  display: inline-block;
+}
+
+.heading-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.heading-reveal.visible::after {
+  width: 100%;
+}
+
+/* ── Card entrance with depth ── */
+.card-entrance {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-entrance.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── Separator line reveal ── */
+.line-reveal {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line-reveal.visible {
+  transform: scaleX(1);
+}
+
+/* ── Badge pop-in ── */
+.badge-pop {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.badge-pop.visible {
+  animation: badge-pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes badge-pop-in {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .flicker,
+  .flicker-scale,
+  .stagger-children > *,
+  .stagger-up > *,
+  .code-line-reveal,
+  .stat-flicker,
+  .card-entrance,
+  .badge-pop {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .heading-reveal::after {
+    width: 100% !important;
+    transition: none !important;
+  }
+
+  .line-reveal {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .shimmer::after {
+    animation: none !important;
+  }
+
+  .cursor-blink::after {
+    animation: none !important;
+    opacity: 1;
+  }
+}
